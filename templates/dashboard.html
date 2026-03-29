@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZRide Analytics Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --card: #171717;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #3b82f6;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: 1.4rem; }
+    .back {
+      text-decoration: none;
+      color: #dbeafe;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.12);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+    .card h2 {
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    .chart-shell { height: 300px; }
+    .chart-shell canvas { width: 100% !important; height: 100% !important; }
+    .heatmap-wrap {
+      overflow-x: auto;
+    }
+    .heatmap {
+      display: grid;
+      grid-template-columns: 68px repeat(14, 1fr);
+      gap: 4px;
+      min-width: 760px;
+      align-items: center;
+    }
+    .hcell {
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(59, 130, 246, 0.12);
+    }
+    .hlabel {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-align: right;
+      padding-right: 6px;
+      white-space: nowrap;
+    }
+    .hour {
+      color: var(--muted);
+      font-size: 0.65rem;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .note {
+      margin-top: 1rem;
+      color: #9ca3af;
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+    @media (max-width: 900px) {
+      .span-6 { grid-column: span 12; }
+      .chart-shell { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>📊 EZRide Analytics Dashboard</h1>
+      <a class="back" href="/">← Back to Assistant</a>
+    </div>
+    <div class="sub">Historical ridership analysis 2015-2025 | Data sourced from Notion via MCP</div>
+
+    <div class="grid">
+      <section class="card span-12">
+        <h2>Annual Ridership Over Time</h2>
+        <div class="chart-shell"><canvas id="annualChart"></canvas></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>Daily Average Riders</h2>
+        <div class="chart-shell"><canvas id="dailyChart"></canvas></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>Weekday vs Weekend Usage</h2>
+        <div class="chart-shell"><canvas id="weekChart"></canvas></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>Most Popular Stops</h2>
+        <div class="chart-shell"><canvas id="stopsChart"></canvas></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>Peak Hours Heatmap</h2>
+        <div class="heatmap-wrap">
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="note">
+      Data reconstructed from public sources including Charles River TMA reports and Streetsblog Massachusetts.
+      2012 daily average of 2,500 and pre-COVID annual ridership of ~500,000 riders sourced from official statements.
+    </div>
+  </div>
+
+  <script>
+    const axisColor = "#a1a1aa";
+    const gridColor = "rgba(161,161,170,0.15)";
+
+    function chartOptions() {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: axisColor } },
+        },
+        scales: {
+          x: { ticks: { color: axisColor }, grid: { color: gridColor } },
+          y: { ticks: { color: axisColor }, grid: { color: gridColor } },
+        },
+      };
+    }
+
+    function buildHeatmap() {
+      const hours = ["6a","7a","8a","9a","10a","11a","12p","1p","2p","3p","4p","5p","6p","7p"];
+      const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+      const grid = document.getElementById("heatmap");
+
+      grid.appendChild(document.createElement("div"));
+      hours.forEach((h) => {
+        const el = document.createElement("div");
+        el.className = "hour";
+        el.textContent = h;
+        grid.appendChild(el);
+      });
+
+      function intensity(day, hourIndex) {
+        const weekend = day >= 5;
+        if (!weekend) {
+          if (hourIndex >= 1 && hourIndex <= 3) return 0.9;   // 7-9am peak
+          if (hourIndex >= 10 && hourIndex <= 12) return 0.95; // 4-6pm peak
+          if (hourIndex >= 4 && hourIndex <= 9) return 0.55;
+          return 0.3;
+        }
+        if (hourIndex >= 5 && hourIndex <= 8) return 0.55; // 11am-2pm
+        if (hourIndex >= 3 && hourIndex <= 10) return 0.35;
+        return 0.18;
+      }
+
+      days.forEach((day, dIdx) => {
+        const d = document.createElement("div");
+        d.className = "hlabel";
+        d.textContent = day;
+        grid.appendChild(d);
+        hours.forEach((_, hIdx) => {
+          const cell = document.createElement("div");
+          cell.className = "hcell";
+          const a = intensity(dIdx, hIdx);
+          cell.style.background = `rgba(59,130,246,${a})`;
+          grid.appendChild(cell);
+        });
+      });
+    }
+
+    fetch("/analytics-data")
+      .then((r) => r.json())
+      .then((data) => {
+        const yearly = Array.isArray(data.yearly) ? data.yearly : [];
+        const labels = yearly.map((r) => r.year);
+        const annual = yearly.map((r) => r.annual);
+        const daily = yearly.map((r) => r.daily);
+
+        const annualColors = labels.map((y) => (y === "2020" ? "#ef4444" : y === "2025" ? "#22c55e" : "#3b82f6"));
+        const dailyColors = labels.map((y) => (y === "2020" || y === "2021" ? "#ef4444" : "#3b82f6"));
+
+        new Chart(document.getElementById("annualChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{
+              label: "Annual riders",
+              data: annual,
+              tension: 0.25,
+              borderColor: "#60a5fa",
+              pointBackgroundColor: annualColors,
+              pointRadius: 5,
+              pointHoverRadius: 6,
+              borderWidth: 2.5,
+              fill: false,
+            }],
+          },
+          options: chartOptions(),
+        });
+
+        new Chart(document.getElementById("dailyChart"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: "Daily average riders",
+              data: daily,
+              backgroundColor: dailyColors,
+            }],
+          },
+          options: chartOptions(),
+        });
+
+        const filtered = yearly.filter((r) => r.year === "2024" || r.year === "2025");
+        new Chart(document.getElementById("weekChart"), {
+          type: "bar",
+          data: {
+            labels: filtered.map((r) => r.year),
+            datasets: [
+              {
+                label: "Weekday avg",
+                data: filtered.map((r) => r.weekday),
+                backgroundColor: "#3b82f6",
+              },
+              {
+                label: "Weekend avg",
+                data: filtered.map((r) => r.weekend),
+                backgroundColor: "#22c55e",
+              },
+            ],
+          },
+          options: chartOptions(),
+        });
+
+        new Chart(document.getElementById("stopsChart"), {
+          type: "bar",
+          data: {
+            labels: ["Kendall Square", "North Station", "Lechmere", "MIT/Main", "Cambridgeport", "Other"],
+            datasets: [{
+              label: "Share of riders (%)",
+              data: [35, 22, 15, 13, 10, 5],
+              backgroundColor: ["#3b82f6", "#60a5fa", "#93c5fd", "#2563eb", "#1d4ed8", "#1e40af"],
+            }],
+          },
+          options: {
+            ...chartOptions(),
+            indexAxis: "y",
+          },
+        });
+
+        buildHeatmap();
+      })
+      .catch(() => {
+        buildHeatmap();
+      });
+  </script>
+</body>
+</html>

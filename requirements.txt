@@ -1,0 +1,7 @@
+google-generativeai
+notion-client
+python-dotenv
+requests
+rich
+flask
+flask-cors

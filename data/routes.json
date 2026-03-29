@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Morning Outbound",
+    "direction": "Outbound",
+    "days_active": "Mon-Fri",
+    "start_time": "6:00 AM",
+    "end_time": "9:00 AM",
+    "stops_list": "North Station → North Point → Community College → Lechmere → Binney/Second St → Binney/Sixth St → Ames/Amherst → Kendall Square (71 Ames St) → Main/Vassar → Vassar/Mass Ave → Mass Ave/Albany → Lansdowne/Green → Pacific St → Albany/Edgerton → Erie Street (Cambridgeport)",
+    "fare": "Free - open to everyone, no ID required"
+  },
+  {
+    "name": "Morning Inbound",
+    "direction": "Inbound",
+    "days_active": "Mon-Fri",
+    "start_time": "6:00 AM",
+    "end_time": "9:00 AM",
+    "stops_list": "Erie Street (Cambridgeport) → Albany/Edgerton → Pacific St → Lansdowne/Green → Mass Ave/Albany → Vassar/Mass Ave → Main/Vassar → Kendall Square (71 Ames St) → Ames/Amherst → Binney/Sixth St → Binney/Second St → Lechmere → Community College → North Point → North Station",
+    "fare": "Free - open to everyone, no ID required"
+  },
+  {
+    "name": "Midday/Evening",
+    "direction": "Outbound & Inbound",
+    "days_active": "Mon-Fri",
+    "start_time": "11:30 AM",
+    "end_time": "End of service",
+    "stops_list": "Full line: North Station ↔ North Point ↔ Community College ↔ Lechmere ↔ Binney/Second St ↔ Binney/Sixth St ↔ Ames/Amherst ↔ Kendall Square (71 Ames St) ↔ Main/Vassar ↔ Vassar/Mass Ave ↔ Mass Ave/Albany ↔ Lansdowne/Green ↔ Pacific St ↔ Albany/Edgerton ↔ Erie Street (Cambridgeport). Broadway/Galileo closed — use Kendall Square (71 Ames St).",
+    "fare": "Free - open to everyone, no ID required"
+  },
+  {
+    "name": "Weekend",
+    "direction": "Lechmere ↔ Kendall Square",
+    "days_active": "Sat-Sun",
+    "start_time": "9:00 AM",
+    "end_time": "9:00 PM",
+    "stops_list": "Lechmere → Binney/Second St → Binney/Sixth St → Ames/Amherst → Kendall Square (71 Ames St) (and reverse). No North Station or Cambridgeport service on weekends.",
+    "fare": "Free - open to everyone, no ID required"
+  }
+]

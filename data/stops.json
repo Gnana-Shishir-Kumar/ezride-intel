@@ -1,0 +1,98 @@
+[
+  {
+    "stop_name": "North Station",
+    "neighborhood": "Boston",
+    "routes": ["Outbound", "Inbound"],
+    "notes": "Main Boston terminus"
+  },
+  {
+    "stop_name": "North Point",
+    "neighborhood": "Boston",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Community College",
+    "neighborhood": "Charlestown",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Lechmere",
+    "neighborhood": "East Cambridge",
+    "routes": ["Outbound", "Inbound"],
+    "notes": "Weekend service: Lechmere to Kendall Square only (Sat–Sun 9am–9pm)"
+  },
+  {
+    "stop_name": "Binney/Second St",
+    "neighborhood": "Kendall Square",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Binney/Sixth St",
+    "neighborhood": "Kendall Square",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Broadway/Galileo",
+    "neighborhood": "Kendall Square",
+    "routes": ["Outbound", "Inbound"],
+    "notes": "CLOSED — redirect to Kendall Square (71 Ames St)"
+  },
+  {
+    "stop_name": "Ames/Amherst",
+    "neighborhood": "Kendall Square",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Kendall Square (71 Ames St)",
+    "neighborhood": "Kendall Square",
+    "routes": ["Outbound", "Inbound"],
+    "notes": "Primary Kendall stop; use in place of closed Broadway/Galileo"
+  },
+  {
+    "stop_name": "Main/Vassar",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Vassar/Mass Ave",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Mass Ave/Albany",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Lansdowne/Green",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Pacific St",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Albany/Edgerton",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": ""
+  },
+  {
+    "stop_name": "Erie Street (Cambridgeport)",
+    "neighborhood": "Cambridgeport",
+    "routes": ["Outbound", "Inbound"],
+    "notes": "MIT / Cambridgeport end of line"
+  }
+]
