@@ -27,10 +27,19 @@ write, and analytics query goes through Notion MCP.
 ## Architecture
 
 ```text
-Charles River TMA data ↓ ingest.py (one-time seed) ↓ Notion Workspace (5 databases)
-├── Routes DB — 4 service patterns ├── Stops DB — 16 stops with neighborhoods ├──
-Alerts DB — active closures (resolvable) ├── Query Log DB — every Q&A logged └──
-Analytics DB — ridership 2015-2025 ↕ agent.py → Gemini 2.5 Flash → logs back to Notion ↓
+Charles River TMA data
+↓ 
+ingest.py (one-time seed) 
+↓ 
+Notion Workspace (5 databases)
+├── Routes DB — 4 service pattern 
+├── Stops DB — 16 stops with neighborhoods 
+├── Alerts DB — active closures (resolvable) 
+├── Query Log DB — every Q&A logged 
+└── Analytics DB — ridership 2015-2025 
+↕ 
+agent.py → Gemini 2.5 Flash → logs back to Notion 
+↓
 Flask web app (localhost:5000)
 ```
 
